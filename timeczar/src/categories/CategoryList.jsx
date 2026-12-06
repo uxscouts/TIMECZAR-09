@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import "./CategoryList.css";
 
 const phpMyAdminExport = [
   { type: "header", version: "5.2.1deb3", comment: "Export to JSON plugin for PHPMyAdmin" },
@@ -73,16 +74,17 @@ export default function CategoryList({ onEditCategory, onDeleteCategory }) {
   };
 
   return (
-    <section style={{ maxWidth: "640px", margin: "2rem auto", padding: "0 1rem", fontFamily: "system-ui, sans-serif" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+    <>
+    <section className="section-01">
+      <header className="cosmic_header">
         <div>
-          <h1 style={{ margin: 0, fontSize: "1.5rem" }}>Categories</h1>
-          <p style={{ margin: "0.25rem 0 0", color: "#555", fontSize: "0.9rem" }}>
+          <h1 className="super-h1">Categories</h1>
+          <p className="normal-p">
             Showing {categories.length} {categories.length === 1 ? "category" : "categories"}
           </p>
         </div>
 
-        <label style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", cursor: "pointer" }}>
+        <label className="super-label">
           <input
             type="checkbox"
             checked={favoritesOnly}
@@ -155,5 +157,6 @@ export default function CategoryList({ onEditCategory, onDeleteCategory }) {
         })}
       </ul>
     </section>
+    </>
   );
 }

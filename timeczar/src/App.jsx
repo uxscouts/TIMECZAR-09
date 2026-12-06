@@ -1,6 +1,7 @@
-// src/App.jsx
+import './App.css';
 import React, { useState } from 'react';
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
 //import { FormProvider } from './context/FormContext';
 //import { Container, Row, Col } from 'reactstrap';
 

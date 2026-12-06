@@ -1,4 +1,18 @@
 import React, { useMemo, useState } from "react";
+import { 
+  Form, 
+  FormGroup, 
+  Label, 
+  Input, 
+  Button, 
+  FormText, 
+  Container, 
+  Row, 
+  Col,
+  CardTitle, 
+  Alert  
+} from 'reactstrap';
+
 
 const CATEGORY_MAP = {
   "1": "Code",
@@ -16,8 +30,6 @@ const CATEGORY_MAP = {
 const REFERENCE_TODAY = "2026-11-22";
 
 const shiftedTomatoExport = [
-  { type: "header", version: "5.2.1deb3", comment: "Export to JSON plugin for PHPMyAdmin" },
-  { type: "database", name: "tomato220" },
   {
     type: "table",
     name: "tomato",
@@ -176,12 +188,30 @@ export default function TomatoDashboard() {
   });
 
   return (
-    <section style={{ maxWidth: "780px", margin: "2rem auto", padding: "0 1rem", fontFamily: "system-ui, sans-serif" }}>
-      <header style={{ marginBottom: "1.25rem" }}>
-        <h1 style={{ margin: 0, fontSize: "1.5rem" }}>Tomatoes Overview</h1>
-        <p style={{ margin: "0.25rem 0 0", color: "#555", fontSize: "0.9rem" }}>
-          Reference Today: <strong>{REFERENCE_TODAY}</strong> (Sunday)
-        </p>
+      <section className="section-02">
+     <header className="mb-4">
+
+
+
+
+          <Container>
+            <Row>
+              <Col>
+                <h1 className="m-0 fs-4">Tomatoes Overview</h1>
+                <p className="mt-1 mb-0 text-muted small">
+                  Reference Today: <strong>{REFERENCE_TODAY}</strong> (Sunday)
+                </p>
+              </Col>
+               <Col className="text-end">
+                <Button color="primary">
+                  Create Tomato
+                </Button>
+              </Col>
+            </Row>
+          </Container>
+
+
+
 
         {/* Summary Strip */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.6rem", marginTop: "1rem" }}>

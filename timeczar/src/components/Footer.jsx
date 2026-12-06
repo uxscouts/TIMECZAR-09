@@ -8,7 +8,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-light text-light border-top border-secondary py-4 mt-auto">
-      <Container fluid="lg">
+      <Container fluid="lg" className="container-1000">
         <Row className="align-items-center gy-3">
           {/* Copyright Section */}
           <Col md={6} className="text-center text-md-start">

@@ -2,7 +2,7 @@
 // src/pages/Category_SSOT.jsx
 import React, { useState, useEffect } from 'react';
 import CategoryForm from '../components/CategoryForm';
-import CategoryList from '../components/CategoryList';
+// import CategoryList from '../components/CategoryList';
 import CategoryList2 from '../categories/CategoryList';
 
 const Category_SSOT = () => {
@@ -35,22 +35,24 @@ const Category_SSOT = () => {
   return (
     <>
     <div className="container py-5">
-      <h2>Manage Categories</h2>
-      
+  
       {/* Visual Form Component */}
+      {/*
       <CategoryForm 
         onSubmit={editingCategory ? handleUpdateCategory : handleCreateCategory}
         initialData={editingCategory} 
       />
-
+      */}
       {/* Visual List Component */}
+      {/*
       <CategoryList 
         categories={categories} 
         onEditClick={setEditingCategory} 
         onDeleteClick={handleDeleteCategory} 
       />
+      */}
     </div>
-    <CategoryList2/>
+   <CategoryList2/> 
     </>
   );
 };

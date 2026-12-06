@@ -1,4 +1,23 @@
+import React, { useState } from 'react';
 import { useAuth } from "../context/AuthContext.jsx";
+import logo from '../assets/timeczar-nav-logo.png';
+import { NavLink as RouterNavLink } from 'react-router-dom';
+import {
+  Collapse,
+  Navbar,
+  NavbarToggler,
+  NavbarBrand,
+  Nav,
+  NavItem,
+  NavLink,
+  UncontrolledDropdown,
+  DropdownToggle,
+  DropdownMenu,
+  DropdownItem,
+  Container
+} from 'reactstrap';
+
+
 
 function getInitials(name = "") {
   return name
@@ -12,12 +31,24 @@ function getInitials(name = "") {
 export default function Header({ currentPage = "goals", onNavigate }) {
   const { user, isAuthenticated, signInDevUser, signOut } = useAuth();
 
+  const [isOpen, setIsOpen] = useState(false);
+  const toggle = () => setIsOpen(!isOpen);
+  // Safely close the mobile drawer when clicking a link
+  const closeMenu = () => { if (isOpen) setIsOpen(false); };
+
+
   return (
     <header className="navbar navbar-expand navbar-light bg-light border-bottom px-3 mb-4">
       <div className="container-fluid">
-        <span className="navbar-brand mb-0 h1">Tomato220</span>
+        <span className="navbar-brand mb-0 h1">
+          <a href="/" className="nav-logo">
+           <h2>TIMEZCAR</h2>
+          </a>
+        </span>
 
-        <nav className="navbar-nav me-auto gap-2">
+        {/* Changed me-auto to ms-auto and added me-3 for spacing */}
+        <nav className="navbar-nav ms-auto me-3 gap-2">
+
           <button
             type="button"
             className={`btn btn-sm ${
@@ -27,6 +58,9 @@ export default function Header({ currentPage = "goals", onNavigate }) {
           >
             Goals
           </button>
+
+
+
           <button
             type="button"
             className={`btn btn-sm ${
@@ -36,14 +70,12 @@ export default function Header({ currentPage = "goals", onNavigate }) {
           >
             Stats
           </button>
+
+
+
         </nav>
 
         <div className="d-flex align-items-center gap-2">
-
-            {/*
-            <i className="bi bi-person-circle fs-4 text-primary" aria-hidden="true"></i>
-                */}
-            
           {isAuthenticated && user ? (
             <>
               <span

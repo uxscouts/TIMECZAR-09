@@ -1,40 +1,203 @@
-/* Gives active links a bright, clear look against the dark navbar */
-.navbar-dark .navbar-nav .nav-link.active {
+ 
+ body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #cd1010;
+}
+/* unvisited link */
+a:link {
+  color: #cd1010;
+  text-decoration: none;
+}
+
+/* visited link */
+a:visited {
+  color: #cd1010;
+  text-decoration: none;
+}
+
+/* mouse over link */
+a:hover {
+  color: #cd1010;
+  text-decoration: none;
+}
+
+/* selected link */
+a:active {
+  color: #cd1010;
+  text-decoration: none;
+}
+
+ .section-02 {
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+
+/* START navigation CSS from Google AI, thanks google... */
+
+/* Zero !important needed—specificity does the work */
+.navbar-custom {
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(205, 16, 16, 0.15);
+  border-bottom: solid 1px white;
+}
+
+.navbar-custom .navbar-brand.nav-logo {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  font-size: 2.5rem;
+  letter-spacing: 0.02em;
+  color: #cd1010;
+  text-decoration: none;
+  line-height: 1;
+  display: inline-block;
+  transform: scaleX(0.92);
+  transform-origin: left center;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-custom .navbar-brand.nav-logo:hover,
+.navbar-custom .navbar-brand.nav-logo:focus {
+  color: #cd1010;
+  opacity: 0.75;
+}
+
+.navbar-custom .navbar-nav .nav-link {
+  color: #cd1010;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  position: relative;
+  transition: opacity 0.2s ease;
+  text-transform: uppercase;
+}
+
+.navbar-custom .navbar-nav .nav-link:hover,
+.navbar-custom .navbar-nav .nav-link:focus {
+  color: #cd1010;
+  opacity: 0.75;
+}
+
+.navbar-custom .navbar-nav .nav-link.active {
+  color: #cd1010;
+  font-weight: 700;
+}
+
+
+/* END navigation CSS from Google AI, thanks google... */
+
+.container-1000{
+  max-width: 1000px;
+ /* border: solid red 1px;*/
+}
+
+.RedUserIcon {
+  width: 2em;
+}
+
+.btn-custom-red {
+  background-color: #cd1010;
+  border-color: #cd1010;
+  color: #fff;
+}
+
+.btn-custom-red:hover,
+.btn-custom-red:focus,
+.btn-custom-red:active {
+  background-color: #a80d0d; /* Slightly darker shade for interaction */
+  border-color: #a80d0d;
+  color: #fff;
+}
+
+
+
+/* Apply to <NavbarBrand> ("TIMECZAR") */
+.custom-navbar .navbar-brand {
+  color: #cd1010;
+  font-size: 1.15rem; /* ~18.5px */
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Apply to <NavLink> ("STATS", "CATEGORIES", "KEYWORDS") */
+.custom-navbar .nav-link {
+  color: #cd1010;
+  font-size: 0.78rem; /* ~12.5px */
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+/* Apply to your <Button> ("START TIMER") */
+.btn-start-timer {
+  background-color: #cd1010;
+  border-color: #cd1010;
   color: #fff !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem; /* 12px */
   font-weight: 600;
-  border-bottom: 2px solid #ff4a4a; /* Optional: Accent line underneath matching a tomato color */
+  letter-spacing: 0.08em;
+  padding: 0.35rem 1.1rem; /* Makes it sleek and compact like Figma */
+  border-radius: 4px;
 }
 
-/* Add this to your index.css or main App.css file */
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh; /* Forces the app wrapper to take full screen height */
+.btn-start-timer:hover {
+  background-color: #a80d0d;
+  border-color: #a80d0d;
 }
 
-.app-main-content {
-  flex: 1; /* Pushes the footer down by taking up all available space */
+
+/******************************************/
+
+/* Controls exact spacing between STATS, CATEGORIES, KEYWORDS, and the button */
+.custom-nav-group {
+  gap: 1.25rem; /* Adjust this number up or down to match Figma */
 }
 
-/* Optional hover polish for footer links */
-.hover-white:hover {
-  color: #fff !important;
-  transition: color 0.2s ease-in-out;
+/* Removes Bootstrap's default horizontal padding that adds extra space */
+.custom-navbar .nav-link {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
-/* Add this to your index.css or main App.css file */
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh; /* Forces the app wrapper to take full screen height */
+.custom-navbar {
+  font-family: 'Montserrat', sans-serif;
 }
 
-.app-main-content {
-  flex: 1; /* Pushes the footer down by taking up all available space */
+/* Controls the exact space between every item in the right-aligned group */
+.custom-nav-group {
+  gap: 1.25rem; /* Decrease to 1rem or 0.75rem if you want them even closer */
 }
 
-/* Optional hover polish for footer links */
-.hover-white:hover {
-  color: #fff !important;
-  transition: color 0.2s ease-in-out;
+/* Removes Bootstrap's default horizontal link padding and previous margins */
+.custom-navbar .nav-link {
+  color: #cd1010 !important;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+/* Optional: Highlight active route link */
+.custom-navbar .nav-link.active {
+  font-weight: 700;
+}
+/******************************************/
+
+.timeczar-homepage-title {
+  font-size: 5em;
+}
+
+.redborder {
+  border:solid red 1px;
+}
+.homepage-title-subtitle {
+  font-size: 1.75em;
+  margin: 0;
+  margin-top: -10px;
+  padding: 0;
 }

@@ -11,7 +11,7 @@ import Header from './components/Header.jsx';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <Header/>
+     {/* <Header/> */}
       <App />
     </AuthProvider>
   </StrictMode>
