@@ -1,0 +1,38 @@
+services:
+  react:
+    build:
+      context: ./react
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspaces/TIMECZAR-09:cached
+    command: sleep infinity
+    ports:
+      - "5173:5173"
+
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspaces/TIMECZAR-09:cached
+    environment:
+      - DB_HOST=tunnel
+      - DB_PORT=3307
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+    command: php -S 0.0.0.0:8000 -t /workspaces/TIMECZAR-09/backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - tunnel
+
+
+  tunnel:
+    build:
+      context: ./tunnel
+      dockerfile: Dockerfile
+    environment:
+      - AUTOSSH_GATETIME=0
+      - LINODE_SSH_KEY=${LINODE_SSH_KEY}
+    command: sh -c 'mkdir -p /root/.ssh && printf "%s\n" "$$LINODE_SSH_KEY" > /root/.ssh/id_ed25519 && chmod 600 /root/.ssh/id_ed25519 && autossh -M 0 -N -o "ServerAliveInterval=30" -o "ServerAliveCountMax=3" -o "StrictHostKeyChecking=accept-new" -i /root/.ssh/id_ed25519 -L 0.0.0.0:3307:127.0.0.1:3306 root@162.216.16.135'
