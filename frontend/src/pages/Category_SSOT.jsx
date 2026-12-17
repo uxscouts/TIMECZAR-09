@@ -1,9 +1,9 @@
 
 // src/pages/Category_SSOT.jsx
 import React, { useState, useEffect } from 'react';
-import CategoryForm from '../components/CategoryForm';
-// import CategoryList from '../components/CategoryList';
+//import CategoryForm from '../components/CategoryForm';
 import CategoryList2 from '../categories/CategoryList';
+import CategoryList from '../components/CategoryList';
 
 const Category_SSOT = () => {
   const [categories, setCategories] = useState([]);
@@ -53,6 +53,8 @@ const Category_SSOT = () => {
       */}
     </div>
    <CategoryList2/> 
+   <hr/>
+   <CategoryList/>
     </>
   );
 };
