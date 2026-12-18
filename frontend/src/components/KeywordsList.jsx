@@ -71,9 +71,16 @@ export default function KeywordList({ userId = 1001 }) {
         } else {
           setError(data.error || 'Failed to load keywords');
         }
+
+{/*
       } catch (err) {
         if (isMounted) setError('Could not connect to the server.');
       } finally {
+*/}
+            } catch {
+        if (isMounted) setError('Could not connect to the server.');
+      } finally {
+  
         if (isMounted) setLoading(false);
       }
     };
