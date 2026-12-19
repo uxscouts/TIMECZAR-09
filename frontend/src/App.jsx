@@ -16,7 +16,7 @@ import Goals from './pages/Goals_SSOT';
 import Category_SSOT from './pages/Category_SSOT';
 import Keywords_SSOT from './pages/Keywords_SSOT';
 import Logout from './pages/Logout';
-import Test from './pages/Test';
+//import Test from './pages/Test';
 import TimerBar from './components/TimerBar';
 
 // NEW: Import the static utility content pages
@@ -48,8 +48,7 @@ const router = createBrowserRouter([
       { path: "about", element: <About /> },
       { path: "contact", element: <Contact /> },
      { path: "privacy", element: <Privacy /> },
-     { path: "test", element: <Test /> },
-      
+    
       // Nested settings routing architecture
       {
         path: "settings",

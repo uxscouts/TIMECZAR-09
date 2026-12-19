@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink as RouterNavLink } from 'react-router-dom';
 {/*Red-User-Icon.png*/}
-import RedUserIcon from '../assets/Red-User-Icon.png';
+//import RedUserIcon from '../assets/Red-User-Icon.png';
 import {
   Collapse,
   Navbar,

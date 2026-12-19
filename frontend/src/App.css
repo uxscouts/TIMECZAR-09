@@ -228,3 +228,15 @@ a:active {
 .Montserrat {
   font-family: 'Montserrat', sans-serif;
 }
+
+.Mobile-View-Mods {
+    width: 160;
+    height: 160;
+    border-radius: 50%;
+    border: 4px solid #cd1010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fceaea;
+    font-weight: bold;
+}
