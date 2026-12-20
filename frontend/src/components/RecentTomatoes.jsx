@@ -103,6 +103,14 @@ export default function RecentTomatoes({ userId = 1001, refreshTrigger = 0 }) {
     [userId]
   );
 
+
+useEffect(() => {
+  const handleExternalCreate = () => fetchRecentTomatoes();
+  window.addEventListener('tomatoCreated', handleExternalCreate);
+  return () => window.removeEventListener('tomatoCreated', handleExternalCreate);
+}, [fetchRecentTomatoes]);
+
+
   // Open Edit Modal and pre-fill fields
   const openEditModal = (tom) => {
     const count = Math.max(1, Math.round((Number(tom.duration_mins) || 25) / 25));

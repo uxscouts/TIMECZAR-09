@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 
 const POMODORO_SECONDS = 25 * 60; // 1500 seconds
+const TEST_SECONDS = 5;           // 5-second quick test
 
 export default function TimerBar({ userId = 1001, onSessionComplete }) {
   const [categories, setCategories] = useState([]);
@@ -9,44 +10,66 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
   const [isRunning, setIsRunning] = useState(false);
   const [endTime, setEndTime] = useState(null);
 
-  // Load categories for the dropdown
+  // 1. Load categories from /api/category/getcategories.php
   useEffect(() => {
+    let ignore = false;
+
     const fetchCategories = async () => {
       try {
         const res = await fetch(`/api/category/getcategories.php?userid=${userId}`);
         const data = await res.json();
-        if (data.ok) {
-          setCategories(data.mysql);
+        if (!ignore && data.ok) {
+          setCategories(data.categories || []);
         }
       } catch (err) {
         console.error('Failed to load timer categories', err);
       }
     };
+
     fetchCategories();
+    return () => {
+      ignore = true;
+    };
   }, [userId]);
 
-  // 1. Define handleComplete BEFORE the useEffect that uses it
+  // 2. Save completed session to /api/tomato/createtomato.php
   const handleComplete = useCallback(async () => {
+    const selectedCat = categories.find(
+      (c) => Number(c.id) === Number(selectedCategoryId)
+    );
+    const defaultTitle = selectedCat
+      ? `Timer: ${selectedCat.category_name}`
+      : 'Timer Session';
+
     alert('Pomodoro complete!');
 
     try {
-      await fetch('/api/tomato/createtomato.php', {
+      const res = await fetch('/api/tomato/createtomato.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userid: userId,
+          userid: Number(userId),
           categoryid: selectedCategoryId ? Number(selectedCategoryId) : null,
+          tomato_count: 1,
+          duration_mins: 25,
+          title: defaultTitle,
+          notes: 'Logged automatically from TimerBar',
+          keyword_ids: [],
         }),
       });
-      if (onSessionComplete) onSessionComplete();
+
+      const data = await res.json();
+      if (data.ok && onSessionComplete) {
+        onSessionComplete(data);
+      }
     } catch (err) {
       console.error('Failed to save pomodoro', err);
     }
 
     setSecondsLeft(POMODORO_SECONDS);
-  }, [userId, selectedCategoryId, onSessionComplete]);
+  }, [userId, selectedCategoryId, categories, onSessionComplete]);
 
-  // 2. Accurate countdown loop using target end timestamp
+  // 3. Accurate countdown loop using target end timestamp
   useEffect(() => {
     if (!isRunning || !endTime) return;
 
@@ -80,6 +103,12 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
     setSecondsLeft(POMODORO_SECONDS);
   };
 
+  const handleQuickTest = () => {
+    setSecondsLeft(TEST_SECONDS);
+    setEndTime(Date.now() + TEST_SECONDS * 1000);
+    setIsRunning(true);
+  };
+
   // Format MM:SS
   const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const seconds = String(secondsLeft % 60).padStart(2, '0');
@@ -96,7 +125,7 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
         padding: '0 1rem',
         position: 'sticky',
         top: 0,
-        zIndex: 1000,
+        zIndex: 1030,
         fontSize: '14px',
       }}
     >
@@ -112,7 +141,8 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
           <option value="">Uncategorized</option>
           {categories.map((cat) => (
             <option key={cat.id} value={cat.id}>
-              {cat.name}
+              {cat.favorite ? '★ ' : ''}
+              {cat.category_name}
             </option>
           ))}
         </select>
@@ -136,6 +166,23 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
         )}
         <button onClick={handleReset} style={{ height: '26px', cursor: 'pointer' }}>
           Reset
+        </button>
+        <button
+          onClick={handleQuickTest}
+          disabled={isRunning}
+          title="Run a 5-second test countdown"
+          style={{
+            height: '26px',
+            cursor: isRunning ? 'not-allowed' : 'pointer',
+            backgroundColor: '#cd1010',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '3px',
+            padding: '0 8px',
+            fontSize: '12px',
+          }}
+        >
+          5s Test
         </button>
       </div>
     </header>

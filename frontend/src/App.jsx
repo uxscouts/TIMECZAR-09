@@ -66,7 +66,8 @@ export default function App() {
 
   return( 
     <>
-   {/* <TimerBar/> */}
+<TimerBar onSessionComplete={() => window.dispatchEvent(new Event('tomatoCreated'))} />
+
   <RouterProvider router={router} />
   </>
   );
