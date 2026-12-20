@@ -1,23 +1,4 @@
-import React, { useState } from 'react';
 import { useAuth } from "../context/AuthContext.jsx";
-import logo from '../assets/timeczar-nav-logo.png';
-import { NavLink as RouterNavLink } from 'react-router-dom';
-import {
-  Collapse,
-  Navbar,
-  NavbarToggler,
-  NavbarBrand,
-  Nav,
-  NavItem,
-  NavLink,
-  UncontrolledDropdown,
-  DropdownToggle,
-  DropdownMenu,
-  DropdownItem,
-  Container
-} from 'reactstrap';
-
-
 
 function getInitials(name = "") {
   return name
@@ -30,11 +11,6 @@ function getInitials(name = "") {
 
 export default function Header({ currentPage = "goals", onNavigate }) {
   const { user, isAuthenticated, signInDevUser, signOut } = useAuth();
-
-  const [isOpen, setIsOpen] = useState(false);
-  const toggle = () => setIsOpen(!isOpen);
-  // Safely close the mobile drawer when clicking a link
-  const closeMenu = () => { if (isOpen) setIsOpen(false); };
 
 
   return (

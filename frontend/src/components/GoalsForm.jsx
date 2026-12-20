@@ -1,9 +1,7 @@
-// Tomato.jsx
-import React from 'react';
-import { Form, FormGroup, Label, Input, Button, FormText, Container, Row, Col } from 'reactstrap';
+import { Form, FormGroup, Label, Input, Button, Container, Row, Col } from 'reactstrap';
 
 
-const GoalForm= ({ formData, onFieldChange, onFormSubmit, goalList }) => {
+const GoalForm= ({ formData, onFieldChange, onFormSubmit }) => {
  
  
    // Local wrapper to intercept raw typing events

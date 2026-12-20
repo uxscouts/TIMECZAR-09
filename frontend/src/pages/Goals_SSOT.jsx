@@ -1,6 +1,5 @@
 
-// src/pages/Category_SSOT.jsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import GoalsForm from '../components/GoalsForm';
 import GoalsList from '../components/GoalsList';
 import GoalsDashboard from '../goals/goalDashboard';

@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 // Import your raw JSON exports directly
-import phpMyAdminExport from '../data/tomato.json';
-import rawCategories from '../data/category.json';
+//import phpMyAdminExport from '../data/tomato.json';
+//import rawCategories from '../data/category.json';
 
 function TomatoDashboard({ userId = 1001 }) {
   const [filters, setFilters] = useState({

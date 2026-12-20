@@ -13,7 +13,7 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await fetch(`/api/showcategories.php?userid=${userId}`);
+        const res = await fetch(`/api/category/getcategories.php?userid=${userId}`);
         const data = await res.json();
         if (data.ok) {
           setCategories(data.mysql);
@@ -30,7 +30,7 @@ export default function TimerBar({ userId = 1001, onSessionComplete }) {
     alert('Pomodoro complete!');
 
     try {
-      await fetch('/api/createtomato.php', {
+      await fetch('/api/tomato/createtomato.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

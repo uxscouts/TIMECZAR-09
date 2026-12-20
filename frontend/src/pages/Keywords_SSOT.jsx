@@ -1,4 +1,3 @@
-//import KeywordForm from '../components/KeywordsForm';
 import KeywordList from '../components/KeywordsList';
 
 const Keywords_SSOT = () => {

@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { NavLink as RouterNavLink } from 'react-router-dom';
-{/*Red-User-Icon.png*/}
-//import RedUserIcon from '../assets/Red-User-Icon.png';
 import {
   Collapse,
   Navbar,
@@ -50,9 +48,6 @@ const Navigation = () => {
          {/* <Nav className="ms-auto align-items-center" navbar> */}
            <Nav className="ms-auto align-items-center custom-nav-group" navbar>
             <NavItem>
-              <NavLink tag={RouterNavLink} to="/tomato_SSOT" onClick={closeMenu} className="nav-link">
-            {/*   <Button className="btn-custom-red btn-start-timer">START TIMER</Button> */}
-
               <Button
                 tag={RouterNavLink}
                 to="/tomato_SSOT"
@@ -61,8 +56,6 @@ const Navigation = () => {
               >
                 START TIMER
               </Button>
-
-              </NavLink>
             </NavItem>
             <NavItem>
               <NavLink tag={RouterNavLink} to="/stats" onClick={closeMenu}>

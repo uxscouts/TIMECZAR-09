@@ -1,5 +1,3 @@
-// src/components/RootLayout.jsx
-import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navigation from './Navigation'; // Your Reactstrap nav
 import Footer from './Footer'; // Import your new footer

@@ -1,8 +1,7 @@
 import './App.css';
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
-//import { FormProvider } from './context/FormContext';
-//import { Container, Row, Col } from 'reactstrap';
+
 
 // Layout wrappers
 import RootLayout from './components/RootLayout';
@@ -16,15 +15,12 @@ import Goals from './pages/Goals_SSOT';
 import Category_SSOT from './pages/Category_SSOT';
 import Keywords_SSOT from './pages/Keywords_SSOT';
 import Logout from './pages/Logout';
-//import Test from './pages/Test';
 import TimerBar from './components/TimerBar';
 
 // NEW: Import the static utility content pages
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
-// import PrivacyPolicy from './pages/PrivacyPolicy';
-//import PrivacyPolicy from './pages/PrivacyPolicy';
 
 
 // Settings Sub-Pages
@@ -70,7 +66,7 @@ export default function App() {
 
   return( 
     <>
-    <TimerBar/>
+   {/* <TimerBar/> */}
   <RouterProvider router={router} />
   </>
   );
